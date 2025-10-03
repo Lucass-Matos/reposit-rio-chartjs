@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <canvas id="myChart"></canvas>
+      <canvas id="myChartLine"></canvas>
+    </div>
+  </body>
+</html>
+<script>
+  const ctx = document.getElementById("myChart");
+  const ctxLine = document.getElementById("myChartLine");
+
+  // Gráfico de barra
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho"],
+      datasets: [
+        {
+            label: "Temperatura Média",
+            data: [22, 24, 27, 23, 20, 18],
+            borderColor: "#FF6384",
+            backgroundColor: "#f25e81",
+            borderWidth: 1,
+        },
+        {
+            label: "Umidade Média",
+            data: [90, 89, 93, 87, 88, 82],
+            borderColor: "#36A2EB",
+            backgroundColor: "#38a3e9",
+            borderWidth: 1,
+        },
+      ],
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+
+  // Gráfico de linha
+  new Chart(ctxLine, {
+    type: "line",
+    data: {
+      labels: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho"],
+      datasets: [
+        {
+          label: "Temperatura Média",
+          data: [30, 29, 28, 25, 22, 23],
+          borderColor: "#FF6384",
+          backgroundColor: "#f25e81",
+          borderWidth: 1,
+        },
+        {
+          label: "Umidade Média",
+          data: [80, 82, 80, 85, 80, 83],
+          borderColor: "#36A2EB",
+          backgroundColor: "#38a3e9",
+          borderWidth: 1,
+        },
+      ],
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+</script>
